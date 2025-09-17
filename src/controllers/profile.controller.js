@@ -19,7 +19,7 @@ export function getPrivateProfile(req, res) {
 
 export async function updatePrivateProfile(req, res) {
   try {
-    const userPayload = req.user; // payload tiene sub y email
+    const userPayload = req.user; 
     const userId = userPayload.sub;
     const changes = req.body;
 
@@ -28,12 +28,10 @@ export async function updatePrivateProfile(req, res) {
     }
 
     const updated = await updateProfile(userId, changes);
-    // No devolver la contraseña
     if (updated.password) delete updated.password;
 
     handleSuccess(res, 200, "Perfil actualizado exitosamente", updated);
   } catch (error) {
-    // si es error de negocio devolver 400, si no 500
     if (error.message === "Usuario no encontrado" || error.message.includes("email")) {
       return handleErrorClient(res, 400, error.message);
     }

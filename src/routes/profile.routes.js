@@ -8,9 +8,7 @@ import {
 } from "../controllers/profile.controller.js";
 
 const router = Router();
-
 router.get("/public", getPublicProfile);
-
 router.get("/private", authMiddleware, getPrivateProfile);
 router.put("/private", authMiddleware, updatePrivateProfile);
 router.delete("/private", authMiddleware, deletePrivateProfile);
